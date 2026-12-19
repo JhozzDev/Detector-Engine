@@ -2,7 +2,7 @@
 
 Motor configurable para la **detección temprana de comportamiento inusual** en sistemas monitoreados. Combina un **motor de reglas flexibles** con un **modelo de machine learning** (Isolation Forest) y expone los resultados a través de una **API** y un **dashboard en tiempo real**.
 
-<img width="1600" height="900" alt="Motor de detección de fallas" src="https://github.com/user-attachments/assets/424bb8e6-216c-4ea1-b69e-47109768c0d7" />
+![Dashboard en tiempo real](docs/images/dashboard-active.jpg)
 
 ---
 
@@ -116,7 +116,13 @@ En otra terminal:
 streamlit run dashboard.py
 ```
 
-Abre `http://localhost:8501`, pulsa **Iniciar** y verás el gráfico, las métricas y los eventos en tiempo real.
+Abre `http://localhost:8501`. Verás la pantalla inicial:
+
+![Dashboard detenido](docs/images/dashboard-idle.jpg)
+
+Pulsa **Iniciar** para ver el gráfico, las métricas y los eventos en tiempo real:
+
+![Dashboard activo](docs/images/dashboard-active.jpg)
 
 > El dashboard apunta por defecto a `http://127.0.0.1:8010/process`. Si cambias el puerto de la API, frente a un puerto ya ocupado (como el 8000 que usa PostgreSQL), puedes sobrescribirlo con:
 
