@@ -1,25 +1,29 @@
-## Escenario - Sobrecalentamiento con baja presion
+## Escenario - Sobrecalentamiento y condiciones fuera de rango
 
-El sistema procesa senales provenientes de sensores
-La data es continuamente analizada utilizando reglas establecidas
+El sistema procesa señales provenientes de sensores de temperatura, presión y humedad.
+La data se analiza de forma continua mediante reglas configurables y un modelo de ML (Isolation Forest).
 
-## Senales procesadas
+## Señales procesadas
 
--Temperatura
+- Temperatura
+- Presión
+- Humedad
 
-## Falla
+## Reglas actuales
 
-A falla es considerada cuando
-
-- La temperatura es mayor a 80C
-- Permanece por 5s
+| Regla | Condición | Duración | Severidad |
+|---|---|---:|---|
+| Over heat | Temperatura >= 89 °C | 1 s | Critic |
+| Over pressure | Presión >= 90 | 1 s | Critic |
+| Low humidity | Humedad < 60 % | 1 s | Critic |
+| ML temp anomaly | El modelo marca la temperatura como anomalía (`-1`) | 1 s | Critic |
 
 ## Comportamiento
 
-IF temperatura > 80 
-FOR 5 segundos
+IF temperatura >= 89 °C
+FOR 1 segundo
 THEN genera evento critico
 
-# Analisis
+## Análisis
 
-Dashboard con streamlit en una web local
+Dashboard en localhost (Streamlit) conectado a la API (FastAPI) para visualizar métricas y eventos en tiempo real.

@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 import pandas as pd
 from core.rule import Rule
 from core.engine import RuleEngine
@@ -60,10 +60,14 @@ def process_data(data: dict):
     else:
         df = pd.DataFrame([data])
 
-    # Escalar la temperatura del ultimo punto y predecir
+    for col in ("temperature", "pressure", "humidity"):
+        if col not in df.columns:
+            raise HTTPException(status_code=400, detail=f"Falta el campo '{col}'")
+
+    # Escalar la temperatura del ultimo punto y predecir (mismo nombre de feature que en el entrenamiento)
     last_temp = df["temperature"].iloc[-1]
-    X = scaler.transform([[last_temp]])
-    pred = int(model.predict(X)[0])
+    X = pd.DataFrame({"temperaturas": [float(last_temp)]})
+    pred = int(model.predict(scaler.transform(X))[0])
     df["ml_result"] = pred
 
     events = engine.process(df)
